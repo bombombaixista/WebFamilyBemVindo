@@ -8,13 +8,11 @@ RUN dotnet publish -c Release -o /app/publish
 # Etapa de runtime (usa ASP.NET 9.0)
 FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS runtime
 WORKDIR /app
-
-# Copia os binários publicados
 COPY --from=build /app/publish .
 
 # Configura a porta do Railway
 ENV ASPNETCORE_URLS=http://+:${PORT}
 EXPOSE 5000
 
-# Comando de inicialização
-ENTRYPOINT ["dotnet", "WebFamilyBemVindo.dll"]
+# Comando de inicialização — agora com o nome correto
+ENTRYPOINT ["dotnet", "Kanban.dll"]
